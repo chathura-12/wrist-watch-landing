@@ -19,13 +19,15 @@
         display:flex;
         justify-content:space-between;
         align-items:center;
+        letter-spacing:8%;
+        position:relative;
     }
     .title-sub{
         position:absolute;
         left:10%;bottom:0;
         line-height:1;
         & > h5{
-            font-weight:var(--fw-rg);
+            font-weight:var(--fw-li);
             letter-spacing:-4%;
             &:first-of-type{
                 color:var(--clr-400);
@@ -39,6 +41,16 @@
         }
         .title-sub{
             left:0%;
+        }
+    }
+    @media(max-width:48rem){
+        .title-main{
+            padding-inline:1rem;
+            position:absolute;
+            width:100vw;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
         }
     }
 }

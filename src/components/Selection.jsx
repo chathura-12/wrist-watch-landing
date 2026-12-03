@@ -1,18 +1,48 @@
 import "../styles/Surface.css"
 import { Slices } from "../contants"
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { useGSAP } from "@gsap/react"
+import gsap from 'gsap';
 
 const Selection = () => {
     const[activeIndex, setActiveIndex] = useState(0)
     const[hoveredIndex, setHoveredIndex] = useState(null)
+    const pieRef = useRef()
 
     const strokeColor = "#8B8B8B";
     const fillColor = "transparent";
     const activeColor = "#afafafd0";
 
+    useGSAP(() => {
+        const artcleView = document.getElementById("hero")
+
+        const maskProgress = { value: 100 };
+
+        gsap.set(pieRef.current, {
+            maskImage: 'linear-gradient(to bottom, black 100%, transparent 100%)'
+        })
+
+        gsap.to(maskProgress, {
+            ease: 'none',
+            value: -20,
+            scrollTrigger: {
+                trigger: artcleView,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1,
+            },
+            onUpdate: () => {
+                const stop = maskProgress.value;
+                const mask = `linear-gradient(180deg, black ${stop}%, transparent ${stop + 20}%)`;
+                pieRef.current.style.maskImage = mask;
+                pieRef.current.style.webkitMaskImage = mask;
+            }
+        })
+    })
+
   return (
     <section id='selection' className="layout-wrapper">
-        <div className="pie-selector">
+        <div ref={pieRef} className="pie-selector">
             <svg id="pie" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="49.95"
                 fill={fillColor}

@@ -6,7 +6,7 @@ const Hero = () => {
       <div className="hero-contents">
         <div className="title-main">
             <h1>Alpha</h1>
-            <h1>Classic</h1>
+            <h1>60P</h1>
         </div>
         <div className="title-sub">
             <h5 className="reveal-type">MODEL</h5>

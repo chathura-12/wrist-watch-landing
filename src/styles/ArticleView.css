@@ -1,0 +1,53 @@
+#artcleView{
+    position:relative;
+    padding-top:6rem;
+    z-index:2;
+    .big-text{
+        width:80%;
+        display:flex;
+        flex-direction:column;
+        margin-inline:auto;
+        position:relative;
+    }
+    h2{
+        letter-spacing:10%;
+        line-height:0.96;
+        cursor:default;
+        &:first-child,&:nth-child(5),&:nth-child(6){
+            align-self:self-start;
+        }
+        &:nth-child(2),&:nth-child(3),&:nth-child(4){
+            align-self:self-end;
+        }
+    }
+    .artcleView-contents{
+        padding:10rem 8rem;
+        display:flex;
+        flex-direction:column;
+        align-items:end;
+        gap:4rem;
+    }
+    .content{
+        width:24ch;
+        text-wrap-style:balance;
+    }
+    .title{
+        margin-bottom:1rem;
+        color:var(--clr-500);
+    }
+    @media(max-width: 64rem){
+        .artcleView-contents{
+            padding:10rem 0;
+        }
+    }
+    @media(max-width: 48rem) {
+        .artcleView-contents{
+            align-items:start;
+        }
+    }
+    @media(max-width:42rem){
+        .big-text{
+            width:100%;
+        }
+    }
+}
