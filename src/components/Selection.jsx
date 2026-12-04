@@ -1,4 +1,4 @@
-import "../styles/Surface.css"
+import "../styles/Selection.css"
 import { Slices } from "../contants"
 import { useRef, useState } from "react"
 import { useGSAP } from "@gsap/react"
@@ -33,7 +33,7 @@ const Selection = () => {
             },
             onUpdate: () => {
                 const stop = maskProgress.value;
-                const mask = `linear-gradient(180deg, black ${stop}%, transparent ${stop + 20}%)`;
+                const mask = `linear-gradient(180deg, black ${stop - 20}%, transparent ${stop + 20}%)`;
                 pieRef.current.style.maskImage = mask;
                 pieRef.current.style.webkitMaskImage = mask;
             }

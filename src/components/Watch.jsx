@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import Selection from './Selection';
+import DetailGallery from './DetailGallery';
 
-const Background = () => {
+const Watch = () => {
     const bgRef = useRef(null);
 
     useEffect(() => {
@@ -80,11 +81,14 @@ const Background = () => {
     }, [])
 
     return (
-        <section id='background'>
+        <section id='the-watch' style={{position: "fixed", inset: "0", zIndex: "1"}}>
             <Selection />
-            <canvas ref={bgRef} id='canvas-bg'></canvas>
+            <DetailGallery />
+            <canvas ref={bgRef} id='canvas-bg'
+            style={{position:'absolute', inset:'0', filter: 'blur(100px)',
+            WebkitFilter: 'blur(100px)', background: 'var(--clr-200)', zIndex: '-1'}}></canvas>
         </section>
     )
 }
 
-export default Background
+export default Watch

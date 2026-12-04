@@ -1,0 +1,27 @@
+#vertical-line{
+    min-height:100svh;
+    width:100%;
+    margin-top:180svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+    .title-holder{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+    .main-title{
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        display:flex;
+        align-items:center;
+        gap: clamp(6rem, 2.47rem + 11.76vw, 10rem);
+        white-space:nowrap;
+        & > span{
+            margin:0;
+            font-size: var(--fs-800);
+        }
+    }
+}

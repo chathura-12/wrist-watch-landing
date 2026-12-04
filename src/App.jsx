@@ -1,8 +1,10 @@
+import Watch from "./components/Watch";
 import Hero from "./components/Hero";
-import Background from "./components/Background";
 import ArticleView from "./components/ArticleView";
+import VerticalLine from "./components/VerticalLine";
 import gsap from "gsap";
-import { ScrollTrigger, SplitText } from "gsap/all";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 
@@ -10,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 function App() {
   const containerRef = useRef()
-  
+
   useGSAP(() => {
     const fadeTexts = gsap.utils.toArray(".fade-type");
 
@@ -38,9 +40,10 @@ function App() {
   return (
     <>
       <main ref={containerRef}>
-        <Background />
+        <Watch />
         <Hero />
         <ArticleView />
+        <VerticalLine />
       </main>
     </>
   )
