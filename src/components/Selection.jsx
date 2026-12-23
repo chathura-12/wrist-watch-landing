@@ -1,11 +1,14 @@
 import "../styles/Selection.css"
+import { useActiveIndex,useActiveIndexUpdate } from "./ActiveIndexContext"
 import { Slices } from "../contants"
 import { useRef, useState } from "react"
 import { useGSAP } from "@gsap/react"
 import gsap from 'gsap';
 
 const Selection = () => {
-    const[activeIndex, setActiveIndex] = useState(0)
+    const activeIndex = useActiveIndex()
+    const toggleIndex = useActiveIndexUpdate()
+
     const[hoveredIndex, setHoveredIndex] = useState(null)
     const pieRef = useRef()
 
@@ -40,6 +43,7 @@ const Selection = () => {
         })
     })
 
+
   return (
     <section id='selection' className="layout-wrapper">
         <div ref={pieRef} className="pie-selector">
@@ -63,7 +67,7 @@ const Selection = () => {
                                 fill : isActive || isHovered ? activeColor : fillColor,
                                 cursor: "pointer",
                                 transition: 'fill 0.6s ease'}}
-                            onClick={() => setActiveIndex(index)}
+                            onClick={() => toggleIndex(index)}
                             onMouseEnter={() => setHoveredIndex(index)}
                             onMouseLeave={() => setHoveredIndex(null)}/>
                             <mask id="stroke0_362_70" fill="white">
@@ -77,8 +81,8 @@ const Selection = () => {
                             <clipPath id="clip0_362_70">
                                 <rect width="50" height="50" fill="white"/>
                             </clipPath>
-                            </defs>
-                        </svg>
+                        </defs>
+                    </svg>
                 </div>)}
             )}
         </div>

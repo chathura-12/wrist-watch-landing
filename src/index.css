@@ -34,10 +34,9 @@ html{
 body{
     overflow-x:hidden;
     font-family:"Outfit", sans-serif;
-    font-size:var(--fs-100);
+    font-size:12px;
     font-weight:var(--fw-li);
     color:var(--clr-600);
-    height:1000vh;
 }
 h1, h2{
     font-family:"Space Grotesk", sans-serif;

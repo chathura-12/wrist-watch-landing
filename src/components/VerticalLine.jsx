@@ -36,7 +36,7 @@ const VerticalLine = () => {
         scrub: 4,
       }
     })
-  }, {scope: verticalRef})
+  }, {scope: verticalRef, dependencies: [endPoint, yDis], revertOnUpdate: true })
   return (
     <section ref={verticalRef} id='vertical-line' className="layout-wrapper">
       <div className="title-holder">

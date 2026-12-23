@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import Selection from './Selection';
 import DetailGallery from './DetailGallery';
 
-const Watch = () => {
+const MotionCanvas = () => {
     const bgRef = useRef(null);
 
     useEffect(() => {
@@ -81,7 +81,7 @@ const Watch = () => {
     }, [])
 
     return (
-        <section id='the-watch' style={{position: "fixed", inset: "0", zIndex: "1"}}>
+        <section id='showcase' style={{position: "fixed", inset: "0", zIndex: "1"}}>
             <Selection />
             <DetailGallery />
             <canvas ref={bgRef} id='canvas-bg'
@@ -91,4 +91,4 @@ const Watch = () => {
     )
 }
 
-export default Watch
+export default MotionCanvas

@@ -8,7 +8,6 @@ const ArticleView = () => {
   const articleRef = useRef(null)
   useGSAP(() => {
     const changeTypes = gsap.utils.toArray(".change-type")
-    const fadeTypes = gsap.utils.toArray(".fade-type")
 
     changeTypes.forEach((type, index) => {
       const restColor = index % 2 === 0 ? '#BCBCBC' : 'white';
