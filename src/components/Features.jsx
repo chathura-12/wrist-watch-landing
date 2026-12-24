@@ -61,8 +61,8 @@ const Features = () => {
         <div ref={pinWrapperRef} className="pin-stage">
           <section ref={feature_1Ref} className='feature-1'>
               <div className="f-title">
-                <h3>Elegant</h3>
-                <h3>contours</h3>
+                <span>Elegant</span>
+                <span>contours</span>
               </div>
               <p className='f-des'>The subtly curved dial and beveled edges highlight the
               craftsmanship and create a refined visual depth</p>
@@ -83,8 +83,8 @@ const Features = () => {
           </section>
           <section ref={feature_3Ref} className='feature-3'>
             <div className="f-title">
-              <h3>SLIM</h3>
-              <h3>Profile</h3>
+              <span>SLIM</span>
+              <span>Profile</span>
             </div>
             <p className='f-des'>The side view highlights the sleek,
             refined silhouette of the case, with gently curved edges and

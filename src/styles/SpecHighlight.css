@@ -5,7 +5,6 @@
         height:100svh;
     }
     .heart-content{
-        margin-top:2000px;
         height:100svh;
         padding:6rem 10rem;
         display:flex;
@@ -57,7 +56,7 @@
         color:var(--clr-500);
     }
     @media(max-width:48rem){
-        .section-heart{
+        .heart-content{
             display:flex;
             padding:0rem;
             justify-content: start;
@@ -66,6 +65,9 @@
         .s-contents > .s-content{
             width:100%;
             text-wrap-style:pretty ;
+        }
+        .section-contents-spec{
+            padding:0;
         }
     }
 }

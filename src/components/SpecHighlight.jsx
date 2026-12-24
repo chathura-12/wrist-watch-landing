@@ -56,7 +56,7 @@ const SpecHighlight = () => {
 
     }, {scope:specContainerRef})
   return (
-    <section ref={specContainerRef} id='spec-highlight'>
+    <section ref={specContainerRef} id='spec-highlight' className='layout-wrapper'>
         <div ref={emptyRef} className='empty-screen'/>
         <section className='section-heart'>
             <div ref={fadeOutRef} className='heart-content'>

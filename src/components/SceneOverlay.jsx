@@ -4,7 +4,7 @@ import StudioLights from './three/StudioLights'
 
 const SceneOverlay = () => {
   return (
-    <section className='layout-wrapper' style={{position: 'fixed', inset: '0', zIndex: '4', pointerEvents: 'none'}} id='product-viewer'>
+    <section style={{position: 'fixed', inset: '0', zIndex: '4', pointerEvents: 'none'}} id='product-viewer'>
         <Canvas id="product"
         eventSource={document.body}
         eventPrefix="client"

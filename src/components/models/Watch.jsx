@@ -23,7 +23,6 @@ export default function Watch(props) {
   const index = useActiveIndex()
   const activeColor = colorThemes[index] || activeTheme
 
-  const frontRef = useRef(null);
   const innerRef = useRef(null);
   const backRef = useRef(null);
 
@@ -93,75 +92,103 @@ export default function Watch(props) {
       .to(watchRef.current.rotation, { y: Math.PI * 2, duration: 1 }, 0)
       .to(watchRef.current.rotation, { x: 0, duration: 0.3 }, 0.6);
 
-    const tl_vertical_line = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: vertical_line,
-        start: 'top center',
-        end: 'bottom center',
-        scrub: 1,
-        fastScrollEnd: true
-      }
-    });
+    const matchMedia_1 = gsap.matchMedia()
 
-    tl_vertical_line
-      .to(groupRef.current.rotation, { y: -Math.PI / 2, duration: 0.6 }, 0)
-      .to(groupPositions, {
-        z: (index) => (index === 0 ? 3 : index === 2 ? -3 : 0),
-        duration: 0.4,
-      }, 0.6)
-      .to(groupRef.current.position, { z: 0.5, duration: 0.3 }, 0.6)
-      .to(innerPositions, {
-        z: (index) => [0.2, 0, -0.2, -0.5, -0.8][index],
-        duration: 0.4,
-      }, 0.6)
-      .to(backMaterials, {opacity: 0, duration: 0.2}, 0.6)
+    matchMedia_1.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)"
+      },
+      (context) => {
+        const { isDesktop } = context.conditions;
+
+        const tl_vertical_line = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: vertical_line,
+            start: 'top center',
+            end: 'bottom center',
+            scrub: 1,
+            fastScrollEnd: true
+          }
+        });
+
+        const innerPos = isDesktop ? [0.2, 0, -0.2, -0.5, -0.8] : [0, -0.1, -0.25, -0.4, -0.55]
+
+        tl_vertical_line
+          .to(groupRef.current.rotation, { y: -Math.PI / 2, duration: 0.6 }, 0)
+          .to(groupPositions, {
+            z: (index) => (index === 0 ? 3 : index === 2 ? -3 : 0),
+            duration: 0.4,
+          }, 0.6)
+          .to(groupRef.current.position, { z: 0.5, duration: 0.3 }, 0.6)
+          .to(innerPositions, {
+            z: (index) => innerPos[index],
+            duration: 0.4,
+          }, 0.6)
+          .to(backMaterials, {opacity: 0, duration: 0.2})
+          }
+    )
 
     const heart_section = document.querySelector(".section-heart")
 
-    const tl_heart_section = gsap.timeline({
-      defaults: {ease: 'none'},
-      scrollTrigger: {
-        trigger: heart_section,
-        start: 'top bottom',
-        end: '+=4000',
-        scrub: 1,
-      }
-    })
+    const matchMedia_2 = gsap.matchMedia()
 
-    tl_heart_section
-      .to(specPositions, {
-        z: (index) => [1.8, -0.13, 0.06, 0.36, 0.66][index],
-        duration:0.3
-      }, 0)
-      .to(group_1Ref.current.rotation, {
-        y: Math.PI / 2,
-        duration: 0.3
-      }, 0.1)
-      .to(group_2Ref.current.rotation, {
-        x: -Math.PI / 4,
-        duration: 0.4
-      }, 0.2)
-      .to(groupRef.current.position,{
-        z: 0.1,
-        duration: 0.4
-      }, 0.2)
-      .to(specPositions[0], {
-        z: -0.328,
-        duration: 0.4
-      }, 0.5)
-      .to(groupPositions,{
-        z:(index) => [0.15, -0.01, -0.14][index],
-        duration: 0.4
-      }, 0.5)
-      .fromTo(backMaterials,
-      { opacity: 0 },
+    matchMedia_2.add(
       {
-        opacity: 1,
-        duration: 0.05,
-        immediateRender: false
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)"
       },
-      0.7)
+      (context) => {
+        const { isDesktop } = context.conditions;
+
+        const tl_heart_section = gsap.timeline({
+          defaults: {ease: 'none'},
+          scrollTrigger: {
+            trigger: heart_section,
+            start: 'top bottom',
+            end: '+=4000',
+            scrub: 1,
+          }
+        })
+
+        const returnInnerPos = isDesktop ? [1.8, -0.13, 0.06, 0.36, 0.66] : [1.8, -0.03, 0.11, 0.26, 0.41]
+
+        tl_heart_section
+          .to(specPositions, {
+            z: (index) => returnInnerPos[index],
+            duration:0.3
+          }, 0)
+          .to(group_1Ref.current.rotation, {
+            y: Math.PI / 2,
+            duration: 0.3
+          }, 0.1)
+          .to(group_2Ref.current.rotation, {
+            x: -Math.PI / 4,
+            duration: 0.4
+          }, 0.2)
+          .to(groupRef.current.position,{
+            z: 0.1,
+            duration: 0.4
+          }, 0.2)
+          .to(specPositions[0], {
+            z: isDesktop ? -0.328 : -0.13,
+            duration: 0.4
+          }, 0.5)
+          .to(groupPositions,{
+            z:(index) => [0.15, -0.01, -0.14][index],
+            duration: 0.4
+          }, 0.5)
+          .fromTo(backMaterials,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: 0.05,
+            immediateRender: false
+          },
+          0.7)
+      }
+    )
 
     const spec_content = document.querySelector('.section-contents-spec')
 
@@ -180,56 +207,67 @@ export default function Watch(props) {
 
     const pinStage = document.querySelector('.pin-stage')
 
-    const tl_feature_1 = gsap.timeline({
-      defaults:{ease: 'none'},
-      scrollTrigger: {
-        trigger: pinStage,
-        start:'top top',
-        end: '+=12000',
-        scrub: 1
+    const matchMedia_3 = gsap.matchMedia()
+
+    matchMedia_3.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)"
+      },
+      (context) => {
+      const { isDesktop } = context.conditions;
+
+      const tl_feature_1 = gsap.timeline({
+        defaults:{ease: 'none'},
+        scrollTrigger: {
+          trigger: pinStage,
+          start:'top top',
+          end: '+=12000',
+          scrub: 1
+        }
+      })
+
+      const initialRotationX = watchRef.current.rotation.x;
+
+      tl_feature_1.to(watchRef.current.rotation, {
+                x: -Math.PI / 3,
+                duration: 2
+              }, 0)
+              .to(watchRef.current.position, {
+                z: isDesktop ? 0.5 : 0.2,
+                y: -0.4,
+                duration: 2,
+              }, 0)
+              .to(watchRef.current.position,{
+                x: isDesktop ? 0.5 : 0.4,
+                y: 0,
+                duration: 2
+              }, 4)
+              .to(watchRef.current.rotation,{
+                x: initialRotationX,
+                duration: 2
+              }, 4)
+              .to(watchRef.current.position,{
+                x: 0,
+                y: isDesktop ? -0.5 : -0.65,
+                duration: 2
+              }, 8)
+              .to(watchRef.current.rotation,{
+                x: -Math.PI / 1.5,
+                z: Math.PI / 2,
+                duration: 2
+              }, 8)
+              .to(watchRef.current.rotation, {
+                x: -Math.PI / 2,
+                duration: 2,
+              }, 12)
+              .to(watchRef.current.position, {
+                z: isDesktop ? 1.8 : 2,
+                y: -0.4,
+                duration: 2
+              }, 12)
       }
-    })
-
-    const initialRotationX = watchRef.current.rotation.x;
-
-    tl_feature_1.to(watchRef.current.rotation, {
-                  x: -Math.PI / 3,
-                  duration: 2
-                }, 0)
-                .to(watchRef.current.position, {
-                  z: 0.5,
-                  y: -0.4,
-                  duration: 2,
-                }, 0)
-                .to(watchRef.current.position,{
-                  x: 0.5,
-                  y: 0,
-                  duration: 2
-                }, 4)
-                .to(watchRef.current.rotation,{
-                  x: initialRotationX,
-                  duration: 2
-                }, 4)
-                .to(watchRef.current.position,{
-                  x: 0,
-                  y: -0.5,
-                  duration: 2
-                }, 8)
-                .to(watchRef.current.rotation,{
-                  x: -Math.PI / 1.5,
-                  z: Math.PI / 2,
-                  duration: 2
-                }, 8)
-                .to(watchRef.current.rotation, {
-                  x: -Math.PI / 2,
-                  duration: 2,
-                }, 12)
-                .to(watchRef.current.position, {
-                  z: 1.8,
-                  y: -0.4,
-                  duration: 2
-                }, 12)
-
+    )
   });
 
 
@@ -342,8 +380,3 @@ export default function Watch(props) {
 }
 
 useGLTF.preload('/models/Watch.glb')
-
-// silver p : #D1D5DB s : #FFFFFF
-// gold primary : #D4AF37 secondary : #FFDF6D
-// tab p : #DEB9A3 s : #E9CBBE
-// black p : #434141 s : #575555

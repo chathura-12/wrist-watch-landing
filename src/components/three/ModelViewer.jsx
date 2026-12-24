@@ -6,11 +6,16 @@ import Watch from "../models/Watch";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from "gsap";
+import { useMediaQuery } from "react-responsive";
 
 const ModelViewer = () => {
   const meshRef = useRef(null)
   const lookRef = useRef(0.008)
   const isActive = useRef(true)
+
+  const isTablet = useMediaQuery({ query: '(max-width: 768px)'})
+
+  const size = isTablet ? 2.5 : 3
 
   useGSAP(() => {
     ScrollTrigger.create({
@@ -55,7 +60,7 @@ const ModelViewer = () => {
 
   return (
     <group>
-      <Watch ref={meshRef} scale={3}/>
+      <Watch ref={meshRef} scale={size}/>
     </group>
   )
 }
