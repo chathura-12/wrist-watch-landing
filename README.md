@@ -1,16 +1,25 @@
-# React + Vite
+# Alpha 60P — The Timeless Automatic Watch
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+🔗 **Live Demo:** (https://alpha-60p.vercel.app/)
 
-Currently, two official plugins are available:
+An interactive frontend landing page built for the **Alpha 60P** automatic wristwatch, featuring smooth scrolling, choreographed entrance animations, and interactive 3D product rendering.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Highlights
+- **Interactive 3D Watch Showcase:** Real-time 3D model rendering with smooth pointer-driven rotation and scroll-linked transitions.
+- **Choreographed Motion:** Scroll-triggered animations and smooth inertial scrolling for a luxury editorial feel.
+- **Responsive Design:** Adapted across desktop and mobile viewports.
 
-## React Compiler
+## 🛠️ Built With
+- **React** & **Vite**
+- **Three.js / React Three Fiber** (3D scene & lighting)
+- **GSAP & ScrollTrigger** (scroll and entrance animations)
+- **Lenis** (smooth scrolling)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Run Locally
 
-## Expanding the Oxlint configuration
+```bash
+# Install dependencies
+npm install
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+# Start the development server
+npm run dev
