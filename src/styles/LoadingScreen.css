@@ -1,0 +1,31 @@
+#loading{
+    position:absolute;
+    inset:0;
+    z-index:5;
+    height:100svh;
+    padding-block:5rem;
+    background:var(--clr-200);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    .loading-circle{
+        height:100%;
+        aspect-ratio:1 / 1;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+    .circle-2{
+        height:99%;
+        aspect-ratio:1 / 1;
+        border-radius:50%;
+        background:var(--clr-200);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        .txt-gray{
+            color:var(--clr-400);
+        }
+    }
+}

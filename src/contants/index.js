@@ -36,3 +36,11 @@ export const Slices = [
         color:"#FFFFE1"
     }
 ]
+
+export const footerLinks = [
+   'Privacy Policy',
+   'Terms of Use',
+   'Sales Policy',
+   'Legal',
+   'Site Map'
+]

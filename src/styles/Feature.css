@@ -83,7 +83,7 @@
     @media(max-width:48rem){
         .feature-1,.feature-3{
             .f-des{
-                width:80%;
+                width:60%;
             }
         }
         .feature-2{
